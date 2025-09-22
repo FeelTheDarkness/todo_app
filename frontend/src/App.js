@@ -23,6 +23,41 @@ import { Plus, Check, Calendar, Inbox, Clock, FolderPlus, X, Edit, Trash2, Check
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
+// Utility functions
+const getPriorityColor = (priority) => {
+  switch (priority) {
+    case 1: return 'bg-red-500 text-white';
+    case 2: return 'bg-yellow-500 text-white';
+    case 3: return 'bg-blue-500 text-white';
+    default: return 'bg-gray-500 text-white';
+  }
+};
+
+const getPriorityLabel = (priority) => {
+  switch (priority) {
+    case 1: return 'High';
+    case 2: return 'Medium';
+    case 3: return 'Normal';
+    default: return 'Low';
+  }
+};
+
+const formatDate = (dateString) => {
+  if (!dateString) return null;
+  const date = new Date(dateString);
+  const today = new Date();
+  const tomorrow = new Date(today);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+
+  if (date.toDateString() === today.toDateString()) {
+    return 'Today';
+  } else if (date.toDateString() === tomorrow.toDateString()) {
+    return 'Tomorrow';
+  } else {
+    return date.toLocaleDateString();
+  }
+};
+
 // Auth Context
 const AuthContext = React.createContext();
 
