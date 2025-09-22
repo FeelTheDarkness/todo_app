@@ -277,23 +277,7 @@ const Dashboard = () => {
     }
   };
 
-  const getPriorityColor = (priority) => {
-    switch (priority) {
-      case 1: return 'bg-red-500 text-white';
-      case 2: return 'bg-yellow-500 text-white';
-      case 3: return 'bg-blue-500 text-white';
-      default: return 'bg-gray-500 text-white';
-    }
-  };
 
-  const getPriorityLabel = (priority) => {
-    switch (priority) {
-      case 1: return 'High';
-      case 2: return 'Medium';
-      case 3: return 'Normal';
-      default: return 'Low';
-    }
-  };
 
   const formatDate = (dateString) => {
     if (!dateString) return null;
