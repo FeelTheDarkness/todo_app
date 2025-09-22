@@ -525,7 +525,7 @@ const CreateTaskDialog = ({ projects, onTaskCreated, currentProjectId }) => {
         content: content.trim(),
         priority: parseInt(priority),
         ...(dueDate && { due_date: new Date(dueDate).toISOString() }),
-        ...(projectId && { project_id: projectId })
+        ...(projectId && projectId !== 'none' && { project_id: projectId })
       };
 
       await axios.post(`${API}/tasks`, taskData);
