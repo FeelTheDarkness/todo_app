@@ -511,7 +511,7 @@ const CreateTaskDialog = ({ projects, onTaskCreated, currentProjectId }) => {
   const [content, setContent] = useState('');
   const [dueDate, setDueDate] = useState('');
   const [priority, setPriority] = useState('4');
-  const [projectId, setProjectId] = useState(currentProjectId || '');
+  const [projectId, setProjectId] = useState(currentProjectId || 'none');
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
 
