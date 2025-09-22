@@ -533,7 +533,7 @@ const CreateTaskDialog = ({ projects, onTaskCreated, currentProjectId }) => {
       setContent('');
       setDueDate('');
       setPriority('4');
-      setProjectId(currentProjectId || '');
+      setProjectId(currentProjectId || 'none');
       setOpen(false);
       onTaskCreated();
       
